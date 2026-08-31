@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04111f">
+<title>Abyss v2 — Regulation vor Recherche</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --bg0:#01060d;--bg1:#04111f;--bg2:#08283a;--glass:rgba(6,27,43,.78);
+  --line:rgba(137,226,255,.16);--text:#effcff;--muted:#a8ccd7;--glow:#7fe7ff;
+  --mint:#79efd2;--warn:#ffd37e;--danger:#ffa1ad;--shadow:0 20px 70px rgba(0,0,0,.42)
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:
+radial-gradient(circle at 18% -5%,rgba(69,168,190,.18),transparent 33%),
+radial-gradient(circle at 85% 16%,rgba(46,119,149,.14),transparent 27%),
+linear-gradient(180deg,var(--bg2),var(--bg1) 35%,var(--bg0) 100%);background-attachment:fixed}
+body{min-height:100vh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:
+radial-gradient(circle,rgba(127,231,255,.48) 0 1px,transparent 1.6px),
+radial-gradient(circle,rgba(121,239,210,.24) 0 1px,transparent 1.8px);
+background-size:57px 57px,89px 89px;background-position:0 0,21px 31px;opacity:.22;animation:drift 26s linear infinite}
+body:after{opacity:.09;animation-duration:41s;transform:scale(1.12)}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-90px)}}
+.app{position:relative;z-index:1;max-width:800px;margin:auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 100px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;
+background:linear-gradient(145deg,rgba(127,231,255,.2),rgba(121,239,210,.06));border:1px solid var(--line);box-shadow:0 0 30px rgba(127,231,255,.11);font-size:25px}
+h1{font-size:1.15rem;margin:0;letter-spacing:.04em}.subtitle{font-size:.77rem;color:var(--muted);margin-top:2px}
+.depth-pill{font-size:.76rem;color:var(--mint);padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(2,14,25,.62);white-space:nowrap}
+.card{background:linear-gradient(180deg,rgba(9,38,57,.81),rgba(3,19,31,.81));border:1px solid var(--line);border-radius:25px;padding:20px;box-shadow:var(--shadow);backdrop-filter:blur(12px);margin:14px 0}
+.hero{padding:24px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.67rem;color:var(--glow);font-weight:800}
+h2{font-size:1.55rem;line-height:1.12;margin:.5rem 0 .72rem}h3{font-size:1.06rem;margin:.25rem 0 .55rem}
+p{line-height:1.5;color:var(--muted);margin:.47rem 0}.big{font-size:1.02rem;color:var(--text)}
+button,.button-link{appearance:none;border:1px solid var(--line);background:rgba(10,49,68,.74);color:var(--text);padding:12px 15px;border-radius:15px;font-weight:760;font-size:.94rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+button.primary,.button-link.primary{background:linear-gradient(135deg,rgba(42,132,155,.74),rgba(35,112,106,.72));box-shadow:0 0 26px rgba(127,231,255,.09)}
+button.ghost{background:rgba(2,15,25,.48)}button.warn{border-color:rgba(255,211,126,.28);color:#ffe8b8}
+button.danger{border-color:rgba(255,161,173,.28);color:#ffd9dd}button:disabled{opacity:.38;cursor:not-allowed}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.hero{padding:20px}.depth-pill{font-size:.7rem}}
+.hidden{display:none!important}.divider{height:1px;background:var(--line);margin:17px 0}.tiny{font-size:.76rem;color:var(--muted)}
+.notice{padding:12px 13px;border-radius:14px;background:rgba(127,231,255,.06);border:1px solid var(--line);font-size:.82rem;color:var(--muted);line-height:1.43}
+.dangerbox{background:rgba(112,35,48,.14);border-color:rgba(255,161,173,.2)}.okbox{background:rgba(30,105,89,.12);border-color:rgba(121,239,210,.19)}
+.chipwrap{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:9px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:.83rem;background:rgba(5,26,39,.52);cursor:pointer}
+.chip.active{color:var(--text);border-color:rgba(127,231,255,.43);background:rgba(38,117,139,.28)}
+.step{display:flex;gap:12px;align-items:flex-start;margin:12px 0}.num{flex:0 0 29px;height:29px;border-radius:50%;display:grid;place-items:center;background:rgba(127,231,255,.12);color:var(--glow);font-weight:850;font-size:.8rem}
+.exercise{position:relative;overflow:hidden}.exercise:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-68px;top:-75px;border:1px solid rgba(127,231,255,.07);box-shadow:inset 0 0 30px rgba(127,231,255,.04)}
+.exercise-title{font-size:1.36rem;font-weight:870;margin:.22rem 0 .46rem;padding-right:45px}.exercise-meta{color:var(--mint);font-size:.77rem;font-weight:760;letter-spacing:.08em;text-transform:uppercase}
+label{display:block;font-size:.82rem;color:var(--muted);margin:12px 0 6px}textarea,input{width:100%;border-radius:15px;border:1px solid var(--line);background:rgba(2,15,25,.57);color:var(--text);padding:12px;font:inherit;outline:none}
+textarea{min-height:115px;resize:vertical}details{border:1px solid var(--line);border-radius:15px;padding:11px 12px;background:rgba(3,18,29,.43)}summary{cursor:pointer;font-weight:760}
+.breath-wrap{display:grid;place-items:center;padding:14px 0 6px}.breath-orb{width:164px;height:164px;border-radius:50%;display:grid;place-items:center;text-align:center;background:
+radial-gradient(circle at 34% 28%,rgba(255,255,255,.25),rgba(127,231,255,.16) 15%,rgba(32,112,145,.18) 46%,rgba(4,24,38,.08) 72%);
+border:1px solid rgba(127,231,255,.28);box-shadow:0 0 48px rgba(127,231,255,.1),inset 0 0 28px rgba(127,231,255,.08);transition:transform 4s ease-in-out,filter 4s ease-in-out}
+.breath-orb.inhale{transform:scale(1.14);filter:brightness(1.12)}.breath-orb.exhale{transform:scale(.82);filter:brightness(.8)}.breath-label{font-weight:870;font-size:1.08rem}.breath-count{font-size:.79rem;color:var(--muted);margin-top:4px}
+.bilateral{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:14px}.taplight{height:96px;border-radius:22px;border:1px solid var(--line);background:rgba(7,30,46,.55);display:grid;place-items:center;color:var(--muted);font-weight:820;transition:.16s}
+.taplight.on{background:radial-gradient(circle,rgba(127,231,255,.43),rgba(26,100,123,.22));box-shadow:0 0 32px rgba(127,231,255,.18);color:#fff;transform:scale(1.03)}
+.depth-card{position:relative;overflow:hidden}.depth-meter{height:12px;background:rgba(255,255,255,.055);border-radius:999px;overflow:hidden;margin:12px 0 8px}.depth-meter>div{height:100%;background:linear-gradient(90deg,rgba(127,231,255,.73),rgba(121,239,210,.7));transition:.35s}
+.depth-scene{height:145px;border-radius:20px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(22,87,110,.42),rgba(3,15,27,.66));border:1px solid var(--line)}
+.depth-scene .creature{font-size:3.6rem;filter:drop-shadow(0 0 20px rgba(127,231,255,.17));animation:float 4s ease-in-out infinite}.depth-scene .meters{position:absolute;bottom:11px;right:13px;font-size:.72rem;color:var(--muted)}
+@keyframes float{0%,100%{transform:translateY(4px) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.discovery{display:flex;gap:12px;align-items:center;padding:13px;border:1px solid rgba(121,239,210,.2);border-radius:17px;background:rgba(24,93,82,.12);margin-top:12px}.discovery .emoji{font-size:2.2rem}.discovery strong{display:block}
+.logrow{padding:12px 0;border-bottom:1px solid var(--line)}.logrow:last-child{border-bottom:0}.logmeta{font-size:.75rem;color:var(--muted);margin-top:4px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(3,20,31,.45);text-align:center}.stat b{font-size:1.2rem;display:block;color:var(--glow)}.stat span{font-size:.7rem;color:var(--muted)}
+@media(max-width:480px){.statgrid{grid-template-columns:1fr 1fr}}
+.countdown{font-variant-numeric:tabular-nums;font-size:2rem;font-weight:900;color:var(--glow);text-align:center;margin:12px 0}.question-lock{border:1px dashed rgba(255,211,126,.26);border-radius:17px;padding:14px;background:rgba(101,76,23,.08)}
+nav{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(760px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:8px;border-radius:22px;background:rgba(2,13,22,.88);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.42)}
+nav button{padding:8px 5px;min-height:50px;background:transparent;color:var(--muted);border-color:transparent;font-size:.76rem}nav button.active{background:rgba(35,109,133,.2);border-color:var(--line);color:var(--text)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">🪼</div><div><h1>ABYSS v2</h1><div class="subtitle">Regulation vor Recherche</div></div></div>
+  <div class="depth-pill" id="depthPill">0 m · Sonnenzone</div>
+</header>
+
+<main>
+<section id="view-stop">
+  <div class="card hero">
+    <div class="eyebrow">Vor dem Googeln</div>
+    <h2>Automatismus unterbrechen. Dann entscheiden.</h2>
+    <p class="big">Abyss beurteilt keine Symptome. Es prüft einmal deine vorab festgelegten Handlungsregeln und zwingt danach eine kleine Regulationsschleuse zwischen Impuls und Recherche.</p>
+    <div class="btnrow">
+      <button class="primary" onclick="startBarrier()">Ich will Symptome recherchieren</button>
+      <button class="ghost" onclick="showView('regulate')">Nur regulieren</button>
+    </div>
+  </div>
+
+  <div class="card depth-card">
+    <div class="eyebrow">Dein heutiger Tauchgang</div>
+    <h3 id="depthName">Sonnenzone</h3>
+    <div class="depth-scene"><div class="creature" id="sceneCreature">🐠</div><div class="meters" id="metersText">0 m</div></div>
+    <div class="depth-meter"><div id="depthBar" style="width:0%"></div></div>
+    <p class="tiny" id="depthHint"></p>
+    <div id="discoverySpot"></div>
+  </div>
+
+  <div id="barrierFlow" class="hidden">
+    <div class="card" id="gateCard">
+      <div class="eyebrow">Gate 1 · genau einmal</div>
+      <h3>Ist eines deiner vorab festgelegten „jetzt handeln“-Kriterien erfüllt?</h3>
+      <p>Keine neue Körpersuche. Keine Zusatzkriterien. Einmal prüfen und antworten.</p>
+      <details style="margin-top:12px"><summary>Kriterien anzeigen</summary><div id="criteriaDisplay" style="white-space:pre-wrap;margin-top:10px;color:var(--muted)"></div></details>
+      <div class="btnrow"><button class="danger" onclick="emergencyYes()">Ja — Handlungsplan</button><button class="primary" onclick="emergencyNo()">Nein — weiter</button></div>
+    </div>
+
+    <div class="card hidden" id="emergencyCard">
+      <div class="eyebrow">Bypass · nicht googeln</div><h3>Dann gilt Handlung statt Recherche.</h3>
+      <div id="emergencyPlanDisplay" class="notice dangerbox"></div>
+      <p class="tiny">112 ist die kostenlose europäische Notrufnummer in der EU.</p>
+      <div class="btnrow"><button class="ghost" onclick="resetBarrier()">Zurück</button></div>
+    </div>
+
+    <div class="card hidden" id="contextCard">
+      <div class="eyebrow">Gate 2 · Tageskontext</div><h3>Was macht dein System heute leichter triggerbar?</h3>
+      <p>Optional. Das erklärt keine Symptome — es beschreibt nur den Kontext des Suchimpulses.</p>
+      <div class="chipwrap" id="contextChips"></div>
+      <div class="btnrow"><button class="primary" onclick="rollShort(true)">Regulation würfeln 🎲</button></div>
+    </div>
+
+    <div class="card exercise hidden" id="shortExerciseCard">
+      <div class="exercise-meta">Sofortübung · gewürfelt</div><div class="exercise-title" id="shortTitle"></div>
+      <div id="shortBody"></div><div id="interactiveArea"></div>
+      <div class="btnrow"><button class="ghost" onclick="rerollBarrier()">Nope. Neu würfeln 🎲</button><button class="primary" onclick="markShortDone()">Gemacht ✓</button></div>
+    </div>
+
+    <div class="card hidden" id="afterCard">
+      <div class="eyebrow">Schleuse</div><h3>Regulation erledigt. Jetzt wird der Suchimpuls konkret.</h3>
+      <p>Du musst dich nicht besser fühlen. Die Zielhandlung war das Unterbrechen des Automatismus.</p>
+      <label>Suchdrang jetzt (optional)</label>
+      <div class="grid"><button class="ghost" onclick="setUrge('gesunken')">gesunken</button><button class="ghost" onclick="setUrge('gleich')">gleich</button><button class="ghost" onclick="setUrge('höher')">höher</button><button class="ghost" onclick="setUrge('nicht bewertet')">nicht bewerten</button></div>
+      <div class="divider"></div>
+      <div class="question-lock">
+        <label style="margin-top:0">Was genau willst du wissen?</label>
+        <input id="searchQuestion" maxlength="180" placeholder="Eine konkrete Frage. Kein „alles über …“." oninput="questionChanged()">
+        <p class="tiny">Mindestens 8 Zeichen. Eine Frage = ein Suchdurchgang.</p>
+        <div class="countdown" id="countdown">60</div>
+        <button class="ghost" id="startDelayBtn" onclick="startDelay()" disabled>60-Sekunden-Schleuse starten</button>
+      </div>
+      <div class="notice okbox" id="searchRuleDisplay" style="margin-top:14px"></div>
+      <div class="btnrow">
+        <button class="primary" onclick="rollShort(false)">Noch eine Übung</button>
+        <a id="googleBtn" class="button-link warn hidden" href="https://www.google.com/" target="_blank" rel="noopener" onclick="logSearch()">Bewusst suchen öffnen</a>
+        <button class="ghost" onclick="finishWithoutSearch()">Nicht suchen · fertig</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="view-regulate" class="hidden">
+  <div class="card hero"><div class="eyebrow">Regulationsdeck</div><h2>Wähle die Tiefe.</h2>
+    <p>Ohne Symptomkontext. Zieh eine Übung, mach sie oder würfle neu. Completion earns depth; perfection earns absolutely nothing.</p>
+    <div class="grid" style="margin-top:16px"><button class="primary" onclick="rollDeck('short')">⚡ Kurz ziehen</button><button class="primary" onclick="rollDeck('long')">🌊 Lang ziehen</button></div>
+  </div>
+  <div class="card exercise hidden" id="deckCard"><div class="exercise-meta" id="deckMeta"></div><div class="exercise-title" id="deckTitle"></div><div id="deckBody"></div><div id="deckInteractive"></div>
+    <div class="btnrow"><button class="ghost" id="rerollDeckBtn">Neu würfeln 🎲</button><button class="primary" onclick="markDeckDone()">Gemacht ✓</button></div>
+  </div>
+</section>
+
+<section id="view-log" class="hidden">
+  <div class="card hero"><div class="eyebrow">Abyssal Log</div><h2>Verhalten, nicht Symptome.</h2>
+    <p>Die App speichert lokal nur Kontext und Verhalten rund um Regulation/Recherche. Keine Körperwerte, keine Symptomtagebücher.</p>
+  </div>
+  <div class="card"><div class="statgrid" id="statGrid"></div><div class="divider"></div><h3>Muster</h3><div id="patternText" class="notice"></div></div>
+  <div class="card"><h3>Letzte Einträge</h3><div id="logList"></div></div>
+</section>
+
+<section id="view-settings" class="hidden">
+  <div class="card"><div class="eyebrow">Regeln</div><h2>Vorher festlegen. Im Alarmzustand nicht verhandeln.</h2>
+    <label>„Jetzt handeln“-Kriterien</label><textarea id="criteriaInput"></textarea>
+    <p class="tiny">Die Defaults sind bewusst kurz und grob. Bearbeite sie idealerweise mit Behandler:innen; kein persönlicher Symptom-Checker.</p>
+    <label>Handlungsplan</label><textarea id="emergencyPlanInput"></textarea>
+    <label>Regel für bewusstes Recherchieren</label><textarea id="searchRuleInput"></textarea>
+    <div class="btnrow"><button class="primary" onclick="saveSettings()">Speichern</button><button class="ghost" onclick="resetToday()">Heutige Tiefe zurücksetzen</button></div>
+  </div>
+  <div class="notice">Lokale Speicherung auf diesem Gerät/Browser. Keine Cloud, kein Konto, kein Tracking.</div>
+</section>
+</main>
+</div>
+
+<nav>
+<button id="nav-stop" class="active" onclick="showView('stop')">🧭<br>Vor Suche</button>
+<button id="nav-regulate" onclick="showView('regulate')">🪼<br>Regulieren</button>
+<button id="nav-log" onclick="showView('log')">📜<br>Log</button>
+<button id="nav-settings" onclick="showView('settings')">⚙️<br>Regeln</button>
+</nav>
+
+<script>
+const DEFAULTS={
+criteria:`• Bewusstlosigkeit oder keine normale Atmung
+• Akute schwere Atemnot
+• Plötzlich deutliche Lähmung, Gesichtslähmung oder Sprechstörung
+• Starke anhaltende Brustschmerzen / deutlicher Verdacht auf akuten Herznotfall
+• Starke Blutung, die sich nicht kontrollieren lässt
+• Schwere allergische Reaktion mit Atem- oder Kreislaufproblemen
+• Schwerer Unfall / Verletzung mit unmittelbarer Lebensgefahr`,
+emergencyPlan:`Bei unmittelbarer Lebensgefahr: lokale Notfallversorgung nutzen; in der EU 112. Nicht parallel googeln. Wenn dein vorab vereinbarter Plan eine andere konkrete Anlaufstelle vorsieht, nutze diesen Plan.`,
+searchRule:`Eine konkrete Frage. Ein Suchdurchgang. Möglichst eine seriöse Quelle. Danach schließen — kein Weiterklicken nur zur Beruhigung.`,
+contexts:["wenig Schlaf","Infekt/krank","Hitze","Hunger","Stress","Reisetag","Therapie/EMDR","viel Symptomfokus","Zyklus","sonstiges"]
+};
+let settings=JSON.parse(localStorage.getItem("abyssV2Settings")||"null")||DEFAULTS;
+let selectedContexts=[], currentShort=null,currentDeckType="short", currentDeckExercise=null;
+let breathTimer=null,bilateralTimer=null,delayTimer=null,rerolls=0,barrierSessionId=null,urgeAfter=null;
+
+const shorts=[
+{title:"5 · 4 · 3 · 2 · 1",body:`<p>Orientierung nach außen. Nicht perfekt, nur konkret.</p><div class="step"><div class="num">5</div><div>5 Dinge sehen</div></div><div class="step"><div class="num">4</div><div>4 Dinge spüren</div></div><div class="step"><div class="num">3</div><div>3 Dinge hören</div></div><div class="step"><div class="num">2</div><div>2 Dinge riechen</div></div><div class="step"><div class="num">1</div><div>1 Ding schmecken / neutraler Mundreiz</div></div>`},
+{title:"Partner-Bauch",body:`<p>Wenn verfügbar: auf Partner-Bauch/Brust-Bauch-Bereich legen, bequem und so wie ihr es kennt. Gewicht, Wärme und Atembewegung übernehmen die Arbeit.</p><div class="notice">Nicht verfügbar? Neu würfeln. Logistik ist kein moralisches Versagen, sweetheart.</div>`},
+{title:"Erinnerung + bilateral",body:`<p>Eine bekannte schöne Szene wählen: <strong>Oktopus auf Calvi</strong>, <strong>ASP-Konzert</strong> oder eine andere sichere Erinnerung. Sensorisch hineingehen, nicht analysieren. Dann 30–90 Sekunden bilateral.</p>`,interactive:"bilateral"},
+{title:"Kaltes Wasser",body:`<p>Kaltes Wasser kurz an Hände, Unterarme oder Gesicht. Danach orientieren: Wo bin ich? Was sehe ich?</p><div class="notice">Reizwechsel, kein Kälte-Wettbewerb.</div>`},
+{title:"Boden + Bauch",body:`<p>Beide Füße fest in den Boden. Eine Hand auf den Bauch. Drei Kontaktflächen nacheinander spüren: links, rechts, Hand. Danach 5 ruhige Atemzüge.</p>`},
+{title:"Länger ausatmen",body:`<p>Bequem einatmen und etwas länger ausatmen. Animation: 4 Sekunden ein / 6 Sekunden aus. Wenn unangenehm, kürzer. Kein Atem-Leistungssport.</p>`,interactive:"breath"},
+{title:"Sanfter Brustkorb-Druck",body:`<p>Sanften Druck genau so einsetzen, wie mit der Therapeutin besprochen: komfortabel, nicht schmerzhaft, Atmung nicht einschränken.</p><div class="notice">Bei Schmerz oder Atemnot: nicht verwenden und neu würfeln.</div>`}
+];
+
+const longs=[
+{title:"Progressive Muskelentspannung · kompakt",body:`<p>Je Gruppe ca. 5 Sekunden anspannen, 10–15 lösen.</p><div class="step"><div class="num">1</div><div>Füße & Unterschenkel</div></div><div class="step"><div class="num">2</div><div>Oberschenkel & Gesäß</div></div><div class="step"><div class="num">3</div><div>Hände & Arme</div></div><div class="step"><div class="num">4</div><div>Schultern & Gesicht</div></div><p>Nur den Unterschied bemerken. Nicht „entspannt genug?“ prüfen.</p>`},
+{title:"Sicherer Ort",body:`<p>Einen bereits bekannten sicheren Ort benutzen. Nicht neu konstruieren.</p><div class="step"><div class="num">1</div><div>Was siehst du?</div></div><div class="step"><div class="num">2</div><div>Untergrund, Temperatur, Geräusche?</div></div><div class="step"><div class="num">3</div><div>Welches Detail signalisiert am klarsten: Hier muss ich gerade nichts lösen?</div></div>`},
+{title:"Tresor",body:`<p>Containment, nicht Verarbeiten: Bilder, Fragen und Suchimpulse in einen imaginären Tresor/Behälter legen. Verschließen. Wiederöffnen ist nicht jetzt. Dann zurück in den Raum orientieren.</p>`},
+{title:"Ei aus Licht",body:`<p>Eine klare Lichthülle um den Körper vorstellen: Farbe, Dicke, Temperatur, Abstand zur Haut. Sie muss nichts wegmachen; sie markiert nur eine Grenze.</p>`},
+{title:"Geführtes 5 · 4 · 3 · 2 · 1",body:`<p>Langsam. Bei jedem Fundstück 2–3 Sekunden bleiben.</p><div class="step"><div class="num">5</div><div>sehen — Form, Farbe, Abstand</div></div><div class="step"><div class="num">4</div><div>spüren — Druck, Temperatur, Stoff</div></div><div class="step"><div class="num">3</div><div>hören — nah, mittel, weit</div></div><div class="step"><div class="num">2</div><div>riechen</div></div><div class="step"><div class="num">1</div><div>schmecken / neutraler Mundreiz</div></div>`},
+{title:"Lichtstrom",body:`<p>Einen Lichtstrom langsam von oben nach unten durch den Körper verfolgen. Nicht heilen, nicht kontrollieren — nur folgen. Drei ruhige Durchgänge.</p>`}
+];
+
+const creatures=[
+{name:"Mondqualle",emoji:"🪼",note:"Völlig unnützer Fund. Exzellent."},
+{name:"Oktopus",emoji:"🐙",note:"Acht Arme, null Google-Suchleisten."},
+{name:"Fuchshai",emoji:"🦈",note:"Elegant, absurd langer Schwanz. Approved."},
+{name:"Tiefsee-Tintenfisch",emoji:"🦑",note:"Hat Wichtigeres zu tun als Symptome zu googeln."},
+{name:"Laternenfisch",emoji:"🐟",note:"Biolumineszenz als Dopaminbestechung."},
+{name:"Seepferdchen",emoji:"🦐",note:"Das Emoji ist biologisch fragwürdig. Die Belohnung bleibt."},
+{name:"Krake aus der Finsternis",emoji:"🐙",note:"Dramatisch genug, um sich den Fund zu merken."}
+];
+
+const zones=[
+{name:"Sonnenzone",min:0,max:200,scene:"🐠"},
+{name:"Twilight Zone",min:200,max:1000,scene:"🪼"},
+{name:"Midnight Zone",min:1000,max:4000,scene:"🦑"},
+{name:"Abyss",min:4000,max:6000,scene:"🐙"},
+{name:"Hadal Zone",min:6000,max:11000,scene:"🦐"}
+];
+
+function rand(a){return a[Math.floor(Math.random()*a.length)]}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function getToday(){const x=JSON.parse(localStorage.getItem("abyssV2Today")||"null");return x&&x.date===todayKey()?x:{date:todayKey(),dives:0,meters:0,lastDiscovery:null}}
+function saveToday(x){localStorage.setItem("abyssV2Today",JSON.stringify(x));renderDepth()}
+function getLog(){return JSON.parse(localStorage.getItem("abyssV2Log")||"[]")}
+function saveLog(log){localStorage.setItem("abyssV2Log",JSON.stringify(log.slice(-250)))}
+function addLog(e){const log=getLog();log.push({time:new Date().toISOString(),...e});saveLog(log)}
+function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+
+function showView(v){
+["stop","regulate","log","settings"].forEach(x=>{document.getElementById("view-"+x).classList.toggle("hidden",x!==v);document.getElementById("nav-"+x).classList.toggle("active",x===v)});
+stopInteractives();if(v==="settings")loadSettings();if(v==="log")renderLog();if(v==="stop")renderDepth();
+}
+
+function refreshDisplays(){
+document.getElementById("criteriaDisplay").textContent=settings.criteria;
+document.getElementById("emergencyPlanDisplay").textContent=settings.emergencyPlan;
+document.getElementById("searchRuleDisplay").innerHTML="<strong>Deine Suchregel:</strong><br>"+esc(settings.searchRule).replace(/\n/g,"<br>");
+}
+
+function startBarrier(){
+barrierSessionId="s"+Date.now();selectedContexts=[];rerolls=0;urgeAfter=null;
+document.getElementById("barrierFlow").classList.remove("hidden");
+["gateCard"].forEach(id=>document.getElementById(id).classList.remove("hidden"));
+["emergencyCard","contextCard","shortExerciseCard","afterCard"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+renderContexts();refreshDisplays();document.getElementById("gateCard").scrollIntoView({behavior:"smooth",block:"center"});
+addLog({type:"barrier_start",session:barrierSessionId});
+}
+function resetBarrier(){document.getElementById("barrierFlow").classList.add("hidden");stopInteractives();stopDelay()}
+function emergencyYes(){
+document.getElementById("gateCard").classList.add("hidden");document.getElementById("emergencyCard").classList.remove("hidden");
+addLog({type:"action_rule_yes",session:barrierSessionId});
+}
+function emergencyNo(){
+document.getElementById("gateCard").classList.add("hidden");document.getElementById("contextCard").classList.remove("hidden");renderContexts();
+addLog({type:"action_rule_no",session:barrierSessionId});
+}
+function renderContexts(){
+const el=document.getElementById("contextChips");el.innerHTML="";
+settings.contexts.forEach(c=>{const b=document.createElement("button");b.className="chip"+(selectedContexts.includes(c)?" active":"");b.textContent=c;b.onclick=()=>{selectedContexts=selectedContexts.includes(c)?selectedContexts.filter(x=>x!==c):[...selectedContexts,c];renderContexts()};el.appendChild(b)})
+}
+
+function rollShort(fromContext=false){
+stopInteractives();
+if(fromContext)document.getElementById("contextCard").classList.add("hidden");
+document.getElementById("afterCard").classList.add("hidden");document.getElementById("shortExerciseCard").classList.remove("hidden");
+currentShort=rand(shorts);document.getElementById("shortTitle").textContent=currentShort.title;document.getElementById("shortBody").innerHTML=currentShort.body;renderInteractive(currentShort.interactive,document.getElementById("interactiveArea"));
+addLog({type:"exercise_draw",session:barrierSessionId,exercise:currentShort.title,context:[...selectedContexts],rerolls});
+document.getElementById("shortExerciseCard").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function rerollBarrier(){rerolls++;addLog({type:"reroll",session:barrierSessionId,exercise:currentShort?.title});rollShort(false)}
+function markShortDone(){
+stopInteractives();completeDive("barrier",currentShort?.title);
+document.getElementById("shortExerciseCard").classList.add("hidden");document.getElementById("afterCard").classList.remove("hidden");
+document.getElementById("searchQuestion").value="";document.getElementById("startDelayBtn").disabled=true;document.getElementById("googleBtn").classList.add("hidden");document.getElementById("countdown").textContent="60";stopDelay();
+addLog({type:"exercise_done",session:barrierSessionId,exercise:currentShort?.title,context:[...selectedContexts],rerolls});
+}
+function setUrge(x){urgeAfter=x;addLog({type:"urge_after",session:barrierSessionId,value:x})}
+function questionChanged(){
+const q=document.getElementById("searchQuestion").value.trim();
+document.getElementById("startDelayBtn").disabled=q.length<8;
+document.getElementById("googleBtn").classList.add("hidden");stopDelay();document.getElementById("countdown").textContent="60";
+}
+function startDelay(){
+const q=document.getElementById("searchQuestion").value.trim();if(q.length<8)return;
+stopDelay();let n=60;document.getElementById("startDelayBtn").disabled=true;document.getElementById("countdown").textContent=n;
+addLog({type:"search_question_set",session:barrierSessionId,question:q.length>80?q.slice(0,80)+"…":q});
+delayTimer=setInterval(()=>{n--;document.getElementById("countdown").textContent=n;if(n<=0){stopDelay();document.getElementById("countdown").textContent="✓";document.getElementById("googleBtn").classList.remove("hidden");document.getElementById("startDelayBtn").disabled=false}},1000)
+}
+function stopDelay(){if(delayTimer){clearInterval(delayTimer);delayTimer=null}}
+function logSearch(){addLog({type:"searched",session:barrierSessionId,context:[...selectedContexts],exercise:currentShort?.title,rerolls,urge:urgeAfter});setTimeout(resetBarrier,250)}
+function finishWithoutSearch(){addLog({type:"not_searched",session:barrierSessionId,context:[...selectedContexts],exercise:currentShort?.title,rerolls,urge:urgeAfter});resetBarrier();window.scrollTo({top:0,behavior:"smooth"})}
+
+function rollDeck(type){
+currentDeckType=type;stopInteractives();currentDeckExercise=rand(type==="short"?shorts:longs);
+document.getElementById("deckCard").classList.remove("hidden");document.getElementById("deckMeta").textContent=type==="short"?"Kurzdeck · gewürfelt":"Langdeck · gewürfelt";
+document.getElementById("deckTitle").textContent=currentDeckExercise.title;document.getElementById("deckBody").innerHTML=currentDeckExercise.body;
+renderInteractive(currentDeckExercise.interactive,document.getElementById("deckInteractive"));document.getElementById("rerollDeckBtn").onclick=()=>{addLog({type:"free_reroll",exercise:currentDeckExercise?.title,deck:type});rollDeck(type)};
+document.getElementById("deckCard").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function markDeckDone(){stopInteractives();completeDive("free",currentDeckExercise?.title);addLog({type:"free_regulation_done",exercise:currentDeckExercise?.title,deck:currentDeckType});rollDeck(currentDeckType)}
+
+function renderInteractive(type,target){
+target.innerHTML="";
+if(type==="breath")target.innerHTML=`<div class="breath-wrap"><div class="breath-orb" id="breathOrb"><div><div class="breath-label" id="breathLabel">Start</div><div class="breath-count">4 ein · 6 aus</div></div></div><div class="btnrow"><button class="ghost" onclick="startBreathing()">Animation starten</button><button class="ghost" onclick="stopBreathing()">Stopp</button></div></div>`;
+if(type==="bilateral")target.innerHTML=`<div class="bilateral"><div class="taplight" id="leftTap">LINKS</div><div class="taplight" id="rightTap">RECHTS</div></div><div class="btnrow"><button class="ghost" onclick="startBilateral()">Visuell starten</button><button class="ghost" onclick="stopBilateral()">Stopp</button></div>`;
+}
+function startBreathing(){stopBreathing();let inhale=true;const phase=()=>{const orb=document.getElementById("breathOrb"),lab=document.getElementById("breathLabel");if(!orb||!lab)return;if(inhale){lab.textContent="Einatmen";orb.classList.remove("exhale");orb.classList.add("inhale");breathTimer=setTimeout(()=>{inhale=false;phase()},4000)}else{lab.textContent="Ausatmen";orb.classList.remove("inhale");orb.classList.add("exhale");breathTimer=setTimeout(()=>{inhale=true;phase()},6000)}};phase()}
+function stopBreathing(){if(breathTimer){clearTimeout(breathTimer);breathTimer=null}const o=document.getElementById("breathOrb"),l=document.getElementById("breathLabel");if(o)o.classList.remove("inhale","exhale");if(l)l.textContent="Start"}
+function startBilateral(){stopBilateral();let left=true;const tick=()=>{const l=document.getElementById("leftTap"),r=document.getElementById("rightTap");if(!l||!r)return;l.classList.toggle("on",left);r.classList.toggle("on",!left);left=!left;bilateralTimer=setTimeout(tick,650)};tick()}
+function stopBilateral(){if(bilateralTimer){clearTimeout(bilateralTimer);bilateralTimer=null}["leftTap","rightTap"].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove("on")})}
+function stopInteractives(){stopBreathing();stopBilateral()}
+
+function completeDive(source,exercise){
+const t=getToday();t.dives++;const gain=65+Math.floor(Math.random()*56);t.meters=Math.min(11000,t.meters+gain);
+let discovery=null;if(Math.random()<.46){discovery=rand(creatures);t.lastDiscovery={...discovery,at:t.meters};}
+saveToday(t);addLog({type:"dive_complete",source,exercise,meters_gain:gain,meters_total:t.meters,discovery:discovery?.name||null});
+}
+function zoneFor(m){return zones.find(z=>m>=z.min&&m<z.max)||zones[zones.length-1]}
+function renderDepth(){
+const t=getToday(),z=zoneFor(t.meters);const span=z.max-z.min,progress=Math.max(0,Math.min(100,((t.meters-z.min)/span)*100));
+document.getElementById("depthPill").textContent=`${t.meters} m · ${z.name}`;
+document.getElementById("depthName").textContent=z.name;document.getElementById("sceneCreature").textContent=z.scene;document.getElementById("metersText").textContent=`${t.meters} m`;
+document.getElementById("depthBar").style.width=progress+"%";document.getElementById("depthHint").textContent=`${t.dives} ${t.dives===1?"Dive":"Dives"} heute · ${Math.max(0,z.max-t.meters)} m bis zur nächsten Zone`;
+const spot=document.getElementById("discoverySpot");
+if(t.lastDiscovery){spot.innerHTML=`<div class="discovery"><div class="emoji">${t.lastDiscovery.emoji}</div><div><strong>${esc(t.lastDiscovery.name)} entdeckt</strong><span class="tiny">${esc(t.lastDiscovery.note)} · bei ${t.lastDiscovery.at} m</span></div></div>`}else spot.innerHTML="";
+}
+
+function renderLog(){
+const log=getLog();const dives=log.filter(x=>x.type==="dive_complete");const searches=log.filter(x=>x.type==="searched");const nosearch=log.filter(x=>x.type==="not_searched");
+document.getElementById("statGrid").innerHTML=`<div class="stat"><b>${dives.length}</b><span>Dives gesamt</span></div><div class="stat"><b>${searches.length}</b><span>bewusst gesucht</span></div><div class="stat"><b>${nosearch.length}</b><span>nicht gesucht</span></div>`;
+const outcomes=[...searches.map(x=>({...x,outcome:"gesucht"})),...nosearch.map(x=>({...x,outcome:"nicht gesucht"}))];
+let text="Noch zu wenig Daten für ein brauchbares Muster. Abyss wartet, statt aus drei Klicks eine Persönlichkeitstheorie zu basteln.";
+if(outcomes.length>=5){
+ const ctx={}; outcomes.forEach(x=>(x.context||[]).forEach(c=>{ctx[c]=(ctx[c]||0)+1}));
+ const top=Object.entries(ctx).sort((a,b)=>b[1]-a[1]).slice(0,2);
+ const ex={};outcomes.forEach(x=>{if(x.exercise){ex[x.exercise]=ex[x.exercise]||{n:0,no:0};ex[x.exercise].n++;if(x.outcome==="nicht gesucht")ex[x.exercise].no++}});
+ const eligible=Object.entries(ex).filter(([,v])=>v.n>=2).sort((a,b)=>(b[1].no/b[1].n)-(a[1].no/a[1].n))[0];
+ const bits=[];
+ if(top.length)bits.push(`Häufiger Kontext: ${top.map(([k,v])=>`${k} (${v}×)`).join(", ")}.`);
+ if(eligible)bits.push(`Nach „${eligible[0]}“ wurde in ${eligible[1].no} von ${eligible[1].n} protokollierten Fällen nicht direkt recherchiert.`);
+ bits.push(`Insgesamt endeten ${nosearch.length} von ${outcomes.length} protokollierten Barrieren ohne Recherche. Das ist eine Verhaltensbeschreibung, keine Aussage über Symptome oder „Erfolg“.`);
+ text=bits.join(" ");
+}
+document.getElementById("patternText").textContent=text;
+const relevant=log.filter(x=>["searched","not_searched","exercise_done","action_rule_yes"].includes(x.type)).slice(-14).reverse();
+document.getElementById("logList").innerHTML=relevant.length?relevant.map(x=>{
+ const d=new Date(x.time);const when=d.toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+ let title=x.type==="searched"?"🔎 Bewusst gesucht":x.type==="not_searched"?"🌊 Nicht gesucht":x.type==="exercise_done"?"🪼 Regulation abgeschlossen":"🚑 Handlungsregel erfüllt";
+ let meta=[];if(x.exercise)meta.push(x.exercise);if(x.context?.length)meta.push(x.context.join(", "));if(typeof x.rerolls==="number"&&x.rerolls)meta.push(`${x.rerolls}× neu gewürfelt`);
+ return `<div class="logrow"><strong>${title}</strong><div class="logmeta">${when}${meta.length?" · "+esc(meta.join(" · ")):""}</div></div>`
+}).join(""):`<p>Noch leer. Good. Die App muss nicht ständig Daten über dich sammeln.</p>`;
+}
+
+function loadSettings(){document.getElementById("criteriaInput").value=settings.criteria;document.getElementById("emergencyPlanInput").value=settings.emergencyPlan;document.getElementById("searchRuleInput").value=settings.searchRule}
+function saveSettings(){settings.criteria=document.getElementById("criteriaInput").value.trim()||DEFAULTS.criteria;settings.emergencyPlan=document.getElementById("emergencyPlanInput").value.trim()||DEFAULTS.emergencyPlan;settings.searchRule=document.getElementById("searchRuleInput").value.trim()||DEFAULTS.searchRule;localStorage.setItem("abyssV2Settings",JSON.stringify(settings));refreshDisplays();alert("Gespeichert.")}
+function resetToday(){localStorage.setItem("abyssV2Today",JSON.stringify({date:todayKey(),dives:0,meters:0,lastDiscovery:null}));renderDepth()}
+
+refreshDisplays();renderDepth();renderContexts();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body>
+</html>
